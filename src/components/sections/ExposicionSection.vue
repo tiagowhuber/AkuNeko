@@ -43,9 +43,26 @@
       <div class="press-section">
         <h3 class="press-title">PRENSA</h3>
         <div class="press-grid">
-          <div class="press-item" v-for="press in pressItems" :key="press.id">
-            <div v-if="press.image" class="press-image-wrapper">
-              <img :src="press.image" :alt="press.title" class="press-image" />
+          <div
+            v-for="press in pressItems"
+            :key="press.id"
+            :class="['press-item', { 'press-item-reader': press.embed }]"
+          >
+            <div v-if="press.embed" class="press-reader">
+              <iframe
+                :src="press.embed"
+                :title="`${press.publication}: ${press.title}`"
+                loading="lazy"
+                allow="fullscreen"
+                allowfullscreen
+              ></iframe>
+              <a
+                :href="press.link"
+                target="_blank"
+                rel="noopener"
+                class="press-reader-tap"
+                :aria-label="`Abrir ${press.publication}`"
+              ></a>
             </div>
             <div v-else class="press-icon-wrapper">
               <span class="press-icon">{{ press.icon }}</span>
@@ -54,6 +71,15 @@
               <div class="press-pub">{{ press.publication }}</div>
               <p class="press-text">{{ press.title }}</p>
               <div class="press-date">{{ press.date }}</div>
+              <a
+                v-if="press.link"
+                :href="press.link"
+                target="_blank"
+                rel="noopener"
+                class="press-link"
+              >
+                LEER LA ENTREVISTA
+              </a>
             </div>
           </div>
         </div>
@@ -84,7 +110,8 @@ interface PressItem {
   title: string
   date: string
   icon?: string
-  image?: string
+  embed?: string
+  link?: string
 }
 
 const photos: Photo[] = [
@@ -172,9 +199,10 @@ const pressItems: PressItem[] = [
   {
     id: 2,
     publication: 'Revista Gentes',
-    title: 'Luis Campos de la revista gentes por visitarnos y escribir un tan lindo recuento. Siempre feliz en compartir el arte de la cerámica gres',
+    title: 'Gracias a Luis Campos de la Revista Gentes por visitarnos y escribir un tan lindo recuento. Siempre feliz en compartir el arte de la cerámica gres',
     date: '2024',
-    image: '/Exposiciones/downloadgram.org_464055023_857984446124385_4223121097903764003_n.webp'
+    embed: 'https://publuu.com/flip-book/279873/1514935/page/32?embed=1',
+    link: 'https://publuu.com/flip-book/279873/1514935/page/32'
   }
 ]
 </script>
@@ -451,6 +479,28 @@ const pressItems: PressItem[] = [
   }
 }
 
+.press-reader {
+  width: 100%;
+  height: 56vw;
+  max-height: 780px;
+  background: var(--brutal-black);
+  border-bottom: 4px solid var(--brutal-black);
+  position: relative;
+}
+
+/* On touch screens a tap opens the magazine full size instead of the small viewer */
+.press-reader-tap {
+  display: none;
+  position: absolute;
+  inset: 0;
+}
+
+@media (hover: none) {
+  .press-reader-tap {
+    display: block;
+  }
+}
+
 @media (max-width: 640px) {
   .press-section {
     padding-top: 3rem;
@@ -474,8 +524,9 @@ const pressItems: PressItem[] = [
     padding: 1.5rem;
   }
   
-  .press-image-wrapper {
-    height: 200px;
+  .press-reader {
+    height: 135vw;
+    max-height: 80vh;
   }
 }
 
@@ -492,17 +543,36 @@ const pressItems: PressItem[] = [
   transform: translate(4px, 4px);
 }
 
-.press-image-wrapper {
-  width: 100%;
-  height: 250px;
-  overflow: hidden;
-  border-bottom: 4px solid var(--brutal-black);
+.press-item-reader {
+  grid-column: 1 / -1;
 }
 
-.press-image {
+.press-item-reader:hover {
+  box-shadow: 8px 8px 0 var(--clay-warm);
+  transform: none;
+}
+
+.press-reader iframe {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  border: 0;
+  display: block;
+}
+
+.press-link {
+  display: inline-block;
+  margin-top: 1.5rem;
+  padding: 1rem 2rem;
+  background: var(--brutal-black);
+  color: var(--cream);
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+}
+
+.press-link:hover {
+  background: var(--terracotta);
+  color: var(--brutal-black);
 }
 
 .press-icon-wrapper {

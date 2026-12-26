@@ -11,7 +11,7 @@
         <div class="accent-line"></div>
         <p class="elms-sans-text">
           Detalles decorativos únicos y regalos perfectos para bodas y ocasiones especiales, 
-          o simplemente ese artículo que estabas buscando, todo a precios de taller.
+          o simplemente ese artículo que estabas buscando.
         </p>
       </div>
 
@@ -26,6 +26,7 @@
           <div class="item-image-brutal">
             <img :src="item.image" :alt="item.title" class="brutal-img" />
             <div class="item-overlay-tight">
+              <span class="item-title-overlay">{{ item.title }}</span>
               <span class="item-number-overlay">{{ String(index + 1).padStart(2, '0') }}</span>
             </div>
           </div>
@@ -37,7 +38,7 @@
         <Transition name="modal-brutal">
           <div v-if="selectedItem" class="modal-backdrop-brutal" @click="closeModal">
             <div class="modal-brutal" @click.stop>
-              <button class="modal-close-brutal" @click="closeModal">✕</button>
+              <button class="modal-close-brutal" aria-label="Cerrar" @click="closeModal">✕</button>
               <div class="modal-layout">
                 <div class="modal-img-side">
                   <img :src="selectedItem.image" :alt="selectedItem.title" class="modal-image-brutal" />
@@ -367,6 +368,17 @@ const shopItems: ShopItem[] = [
   opacity: 0.95;
 }
 
+.item-title-overlay {
+  font-family: "Elms Sans", sans-serif;
+  font-weight: 900;
+  font-size: clamp(1.1rem, 2.2vw, 1.75rem);
+  color: var(--brutal-black);
+  line-height: 1.1;
+  text-align: center;
+  text-transform: uppercase;
+  padding: 0 1rem;
+}
+
 .item-number-overlay {
   font-family: "Elms Sans", sans-serif;
   font-weight: 900;
@@ -418,8 +430,8 @@ const shopItems: ShopItem[] = [
 
 .modal-close-brutal {
   position: absolute;
-  top: -50px;
-  right: 0;
+  top: 10px;
+  right: 10px;
   background: var(--terracotta);
   color: var(--brutal-black);
   border: 4px solid var(--brutal-black);
@@ -439,7 +451,6 @@ const shopItems: ShopItem[] = [
 
 @media (max-width: 768px) {
   .modal-close-brutal {
-    top: -45px;
     width: 45px;
     height: 45px;
   }
@@ -550,6 +561,37 @@ const shopItems: ShopItem[] = [
 .modal-contact-brutal:hover {
   background: var(--terracotta);
   color: var(--brutal-black);
+}
+
+/* Keep the modal inside the screen: the content scrolls, the close button stays */
+.modal-layout {
+  max-height: calc(100vh - 80px);
+  max-height: calc(100dvh - 80px);
+  overflow-y: auto;
+}
+
+.modal-image-brutal {
+  max-height: calc(100vh - 80px);
+  max-height: calc(100dvh - 80px);
+  object-fit: contain;
+}
+
+@media (min-width: 769px) {
+  .modal-info-side {
+    padding-top: 5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .modal-layout {
+    max-height: calc(100vh - 100px);
+    max-height: calc(100dvh - 100px);
+  }
+
+  .modal-image-brutal {
+    max-height: 50vh;
+    max-height: 50dvh;
+  }
 }
 
 /* Modal transitions */
