@@ -27,8 +27,8 @@
         
         <div class="contact-block">
           <div class="label-brutal">WEB</div>
-          <a href="https://www.akunekoceramica.com" target="_blank" rel="noopener noreferrer" class="contact-value link-brutal">
-            akunekoceramica.com
+          <a href="https://tallerakuneko.com" target="_blank" rel="noopener noreferrer" class="contact-value link-brutal">
+            tallerakuneko.com
           </a>
         </div>
 
