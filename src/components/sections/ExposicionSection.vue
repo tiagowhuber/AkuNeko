@@ -10,30 +10,33 @@
         </p>
       </div>
 
+      <div class="featured-grid">
+        <div class="featured-info">
+          <div class="featured-year">{{ featured.year }}</div>
+          <h3 class="featured-title">{{ featured.title }}</h3>
+          <p class="featured-location">{{ featured.location }}</p>
+        </div>
+        <a
+          v-for="photo in featured.photos"
+          :key="photo.image"
+          :href="photo.image"
+          target="_blank"
+          rel="noopener"
+          :class="['photo-tile', photo.layout]"
+        >
+          <img :src="photo.image" :alt="photo.alt" loading="lazy" class="photo-img" />
+          <span v-if="photo.caption" class="photo-caption">
+            <strong>{{ photo.caption }}</strong>
+            <span>{{ photo.artist }}</span>
+          </span>
+        </a>
+      </div>
+
       <div class="exhibitions-brutal-grid">
         <div class="exhibition-item" v-for="exhibition in exhibitions" :key="exhibition.id">
-          <div class="media-container">
-            <img 
-              v-if="exhibition.image" 
-              :src="exhibition.image" 
-              :alt="exhibition.title"
-              class="exhibition-media"
-            />
-            <video 
-              v-else-if="exhibition.video"
-              :src="exhibition.video"
-              autoplay
-              loop
-              muted
-              playsinline
-              class="exhibition-media"
-            ></video>
-          </div>
-          <div class="exhibition-info">
-            <div class="year-badge">{{ exhibition.year }}</div>
-            <h3 class="exhibition-title">{{ exhibition.title }}</h3>
-            <p class="exhibition-location">{{ exhibition.location }}</p>
-          </div>
+          <div class="year-badge">{{ exhibition.year }}</div>
+          <h3 class="exhibition-title">{{ exhibition.title }}</h3>
+          <p class="exhibition-location">{{ exhibition.location }}</p>
         </div>
       </div>
 
@@ -65,8 +68,14 @@ interface Exhibition {
   title: string
   location: string
   year: string
-  image?: string
-  video?: string
+}
+
+interface Photo {
+  image: string
+  alt: string
+  layout?: string
+  caption?: string
+  artist?: string
 }
 
 interface PressItem {
@@ -78,41 +87,77 @@ interface PressItem {
   image?: string
 }
 
+const photos: Photo[] = [
+  {
+    image: '/Exposiciones/de-cabeza-al-barro/patas-arriba.jpg',
+    alt: 'Escultura de una cabeza invertida sobre piernas de alambre y pies de cerámica',
+    layout: 'tile-large',
+    caption: 'Patas arriba',
+    artist: 'Catherine Huber'
+  },
+  {
+    image: '/Exposiciones/de-cabeza-al-barro/afiche.jpg',
+    alt: 'Afiche de la exposición en la fachada del museo',
+    layout: 'tile-tall'
+  },
+  {
+    image: '/Exposiciones/de-cabeza-al-barro/angelica.jpg',
+    alt: 'Escultura de una cabeza clara con flores azules y cuello de alambre',
+    caption: 'Angélica',
+    artist: 'Catherine Huber'
+  },
+  {
+    image: '/Exposiciones/de-cabeza-al-barro/cabeza-flor-azul.jpg',
+    alt: 'Escultura de una cabeza oscura con una flor azul y aros de metal'
+  },
+  {
+    image: '/Exposiciones/de-cabeza-al-barro/cabeza-ojos-cerrados.jpg',
+    alt: 'Escultura de una cabeza clara con los ojos cerrados'
+  },
+  {
+    image: '/Exposiciones/de-cabeza-al-barro/el-senor-de-los-tornillos.jpg',
+    alt: 'Escultura de una cabeza oscura con una cresta de tornillos oxidados',
+    caption: 'El señor de los tornillos',
+    artist: 'Catherine Huber'
+  },
+  {
+    image: '/Exposiciones/de-cabeza-al-barro/texto-de-sala.jpg',
+    alt: 'Texto de sala de la exposición, por Gisella Morety, Encargada de Colecciones del MOBAT',
+    layout: 'tile-text'
+  }
+]
+
+const featured = {
+  title: 'Exposición "¡De cabeza al barro!"',
+  location: 'Museo O\'Higginiano - Talca',
+  year: '2024',
+  photos
+}
+
 const exhibitions: Exhibition[] = [
   {
     id: 1,
     title: 'Exposición "Paisajesteka"',
     location: 'Hotel Noi - Santiago de Chile',
-    year: '2013',
-    image: '/Exposiciones/el-centro_1.jpg'
+    year: '2013'
   },
   {
     id: 2,
     title: 'Exposición "Dialogo...con la cerámica"',
     location: 'Casa del Arte - Talca',
-    year: '2015',
-    video: '/Exposiciones/SnapInsta.to_AQPE12k4x5BEW6J7raTYZZqCxM9sc8MyKIpvJGHkZLjzRQkhjue6JHQCJH8SkH9xVbTzA2ksx6KPrB8OumzzTp9JWvXQhol5gE4bW1s.mp4'
+    year: '2015'
   },
   {
     id: 3,
     title: 'Exposición "Breve....encuentro con la cerámica"',
     location: 'Casa del Arte - Talca',
-    year: '2016',
-    image: '/Exposiciones/sillas-monica_1.jpg'
+    year: '2016'
   },
   {
     id: 4,
     title: 'Exposición "Textura y forma....en la cerámica"',
     location: 'Casa del Arte - Talca',
-    year: '2017',
-    image: '/Exposiciones/el-centro_1.jpg'
-  },
-  {
-    id: 5,
-    title: 'Exposición "De Cabeza Al Barro!"',
-    location: 'Museo O\'Higginiano - Talca',
-    year: '2024',
-    image: '/Exposiciones/sillas-monica_1.jpg'
+    year: '2017'
   }
 ]
 
@@ -186,17 +231,153 @@ const pressItems: PressItem[] = [
   color: var(--brutal-black);
 }
 
+.featured-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: 1fr;
+  gap: 6px;
+  background: var(--brutal-black);
+  border: 6px solid var(--brutal-black);
+  margin-bottom: 3rem;
+}
+
+/* Square on desktop: sets the height of every row */
+.featured-info {
+  grid-column: 4;
+  grid-row: 1;
+  aspect-ratio: 1;
+  background: var(--terracotta);
+  color: var(--brutal-black);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.featured-year {
+  font-weight: 900;
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  line-height: 1;
+  margin-bottom: auto;
+}
+
+.featured-info .featured-title {
+  color: var(--brutal-black);
+  font-weight: 700;
+  font-size: clamp(1.1rem, 1.8vw, 1.6rem);
+  line-height: 1.2;
+  margin: 1rem 0 0.5rem;
+}
+
+.featured-location {
+  font-weight: 500;
+  margin: 0;
+}
+
+.photo-tile {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background: var(--cream);
+}
+
+.tile-large {
+  grid-column: 1 / span 2;
+  grid-row: 1 / span 2;
+}
+
+.tile-tall {
+  grid-column: 3;
+  grid-row: 1 / span 2;
+}
+
+.tile-text {
+  grid-column: 4;
+  grid-row: 2;
+}
+
+.photo-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 35% 50%;
+}
+
+.photo-tile:hover .photo-img {
+  filter: contrast(1.2);
+}
+
+.photo-caption {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  background: var(--brutal-black);
+  color: var(--cream);
+  padding: 0.5rem 0.75rem;
+  font-size: 0.85rem;
+  line-height: 1.3;
+}
+
+.photo-caption strong,
+.photo-caption span {
+  display: block;
+}
+
 .exhibitions-brutal-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
-  gap: 0;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  background: var(--brutal-black);
   border: 6px solid var(--brutal-black);
   margin-bottom: 6rem;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 1023px) {
   .exhibitions-brutal-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 1023px) {
+  .featured-grid {
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: auto;
+    gap: 4px;
+    border-width: 4px;
+  }
+
+  .featured-info,
+  .tile-large,
+  .tile-tall,
+  .tile-text {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  .featured-info {
+    grid-column: span 2;
+    aspect-ratio: auto;
+  }
+
+  .photo-tile {
+    aspect-ratio: 1;
+  }
+
+  .tile-large,
+  .tile-text {
+    grid-column: span 2;
+  }
+
+  .tile-tall {
+    grid-row: span 2;
+    aspect-ratio: auto;
+  }
+
+  .photo-caption {
+    font-size: 0.75rem;
+    padding: 0.4rem 0.5rem;
   }
 }
 
@@ -207,67 +388,23 @@ const pressItems: PressItem[] = [
   
   .exhibitions-brutal-grid {
     border: 4px solid var(--brutal-black);
+    grid-template-columns: 1fr;
+    gap: 4px;
     margin-bottom: 4rem;
-  }
-  
-  .media-container {
-    height: 250px;
-  }
-  
-  .exhibition-info {
-    padding: 1.5rem;
-  }
-  
-  .year-badge {
-    top: -18px;
-    right: 15px;
-    padding: 0.4rem 1.2rem;
-    font-size: 1rem;
-    border: 2px solid var(--brutal-black);
   }
 }
 
 .exhibition-item {
-  border: 3px solid var(--brutal-black);
   background: var(--brutal-white);
-  transition: none;
-}
-
-.exhibition-item:hover {
-  background: var(--cream);
-}
-
-.media-container {
-  width: 100%;
-  height: 300px;
-  background: var(--brutal-black);
-  overflow: hidden;
-  position: relative;
-}
-
-.exhibition-media {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.exhibition-info {
-  padding: 2rem;
-  position: relative;
+  padding: 1.5rem;
 }
 
 .year-badge {
-  position: absolute;
-  top: -20px;
-  right: 20px;
-  background: var(--terracotta);
-  color: var(--brutal-black);
-  padding: 0.5rem 1.5rem;
   font-family: "Elms Sans", sans-serif;
   font-weight: 900;
-  font-size: 1.2rem;
-  border: 3px solid var(--brutal-black);
+  font-size: 1.5rem;
+  color: var(--terracotta);
+  margin-bottom: 0.75rem;
 }
 
 .exhibition-title {
