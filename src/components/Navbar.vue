@@ -2,7 +2,7 @@
   <nav class="brutal-nav">
     <div class="nav-container">
       <a href="#home" class="logo-brutal">
-        <img src="@/assets/navbarlogo.jpg" alt="AkuNeko Logo" class="logo-img">
+        <img src="@/assets/navbarlogo.png" alt="AkuNeko Logo" class="logo-img">
         <span class="logo-text">AKU NEKO</span>
       </a>
       
@@ -127,13 +127,11 @@ onUnmounted(() => {
 .logo-img {
   height: 60px;
   width: auto;
-  border: 3px solid var(--cream);
 }
 
 @media (max-width: 640px) {
   .logo-img {
     height: 50px;
-    border: 2px solid var(--cream);
   }
 }
 
@@ -150,10 +148,6 @@ onUnmounted(() => {
   .logo-text {
     display: block;
   }
-}
-
-.logo-brutal:hover .logo-img {
-  border-color: var(--terracotta);
 }
 
 .logo-brutal:hover .logo-text {

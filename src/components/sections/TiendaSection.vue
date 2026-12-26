@@ -26,7 +26,6 @@
           <div class="item-image-brutal">
             <img :src="item.image" :alt="item.title" class="brutal-img" />
             <div class="item-overlay-tight">
-              <span class="item-price-overlay">{{ item.price }}€</span>
               <span class="item-number-overlay">{{ String(index + 1).padStart(2, '0') }}</span>
             </div>
           </div>
@@ -45,7 +44,6 @@
                 </div>
                 <div class="modal-info-side">
                   <h3 class="modal-title-brutal">{{ selectedItem.title }}</h3>
-                  <div class="modal-price-brutal">{{ selectedItem.price }}€</div>
                   <p class="modal-description-brutal">{{ selectedItem.description }}</p>
                   <button 
                     class="modal-contact-brutal"
@@ -91,7 +89,6 @@ interface ShopItem {
   id: number
   title: string
   description: string
-  price: number
   icon: string
   image: string
 }
@@ -118,7 +115,6 @@ const shopItems: ShopItem[] = [
     id: 1,
     title: 'Tazas Artesanales',
     description: 'Tazas de gres hechas a mano, perfectas para tu café o té favorito.',
-    price: 28,
     icon: '☕',
     image: tienda1
   },
@@ -126,7 +122,6 @@ const shopItems: ShopItem[] = [
     id: 2,
     title: 'Platos Decorativos',
     description: 'Platos únicos con acabados naturales y diseños orgánicos.',
-    price: 45,
     icon: '🍽️',
     image: tienda2
   },
@@ -134,7 +129,6 @@ const shopItems: ShopItem[] = [
     id: 3,
     title: 'Jarrones',
     description: 'Jarrones de diferentes tamaños con texturas y colores tierra.',
-    price: 65,
     icon: '🏺',
     image: tienda3
   },
@@ -142,7 +136,6 @@ const shopItems: ShopItem[] = [
     id: 4,
     title: 'Bowls',
     description: 'Bowls versátiles para servir o decorar, con esmaltes únicos.',
-    price: 35,
     icon: '🥣',
     image: tienda4
   },
@@ -150,7 +143,6 @@ const shopItems: ShopItem[] = [
     id: 5,
     title: 'Teteras',
     description: 'Teteras funcionales con diseños elegantes y contemporáneos.',
-    price: 85,
     icon: '🫖',
     image: tienda5
   },
@@ -158,7 +150,6 @@ const shopItems: ShopItem[] = [
     id: 6,
     title: 'Esculturas',
     description: 'Piezas escultóricas únicas, perfectas como elementos decorativos.',
-    price: 120,
     icon: '🗿',
     image: tienda6
   },
@@ -166,7 +157,6 @@ const shopItems: ShopItem[] = [
     id: 7,
     title: 'Vasos Decorativos',
     description: 'Vasos con diseños únicos para decorar tu hogar.',
-    price: 40,
     icon: '🥂',
     image: tienda7
   },
@@ -174,7 +164,6 @@ const shopItems: ShopItem[] = [
     id: 8,
     title: 'Platos de Cerámica',
     description: 'Platos de cerámica con acabados brillantes.',
-    price: 50,
     icon: '🍽️',
     image: tienda8
   },
@@ -182,7 +171,6 @@ const shopItems: ShopItem[] = [
     id: 9,
     title: 'Cuencos Decorativos',
     description: 'Cuencos decorativos con diseños únicos.',
-    price: 30,
     icon: '🥣',
     image: tienda9
   }
@@ -331,10 +319,6 @@ const shopItems: ShopItem[] = [
   .tight-grid {
     grid-template-columns: 1fr;
   }
-  
-  .item-price-overlay {
-    font-size: 2rem;
-  }
 }
 
 .grid-item-tight {
@@ -381,14 +365,6 @@ const shopItems: ShopItem[] = [
 
 .grid-item-tight:hover .item-overlay-tight {
   opacity: 0.95;
-}
-
-.item-price-overlay {
-  font-family: "Elms Sans", sans-serif;
-  font-weight: 900;
-  font-size: clamp(2rem, 5vw, 3rem);
-  color: var(--brutal-black);
-  line-height: 1;
 }
 
 .item-number-overlay {
@@ -501,11 +477,6 @@ const shopItems: ShopItem[] = [
     margin-bottom: 0.75rem;
   }
   
-  .modal-price-brutal {
-    font-size: 2.5rem;
-    margin-bottom: 1.5rem;
-  }
-  
   .modal-description-brutal {
     font-size: 1rem;
     margin-bottom: 1.5rem;
@@ -553,15 +524,6 @@ const shopItems: ShopItem[] = [
   text-transform: uppercase;
   margin-bottom: 1rem;
   color: var(--brutal-black);
-  line-height: 1;
-}
-
-.modal-price-brutal {
-  font-size: clamp(3rem, 6vw, 5rem);
-  font-weight: 900;
-  color: var(--terracotta);
-  font-family: "Elms Sans", sans-serif;
-  margin-bottom: 2rem;
   line-height: 1;
 }
 
