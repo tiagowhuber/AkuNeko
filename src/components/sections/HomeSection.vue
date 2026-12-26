@@ -2,13 +2,18 @@
 import { ref, onMounted, onUnmounted } from 'vue'
 
 const currentIndex = ref(0)
+// The other slides wait until the first screen has finished loading
+const pageLoaded = ref(document.readyState === 'complete')
+const markLoaded = () => {
+  pageLoaded.value = true
+}
 const images = [
-  '/homepics/homepic1.jpg',
-  '/homepics/homepic2.jpg',
-  '/homepics/homepic3.jpg',
-  '/homepics/homepic4.jpg',
-  '/homepics/homepic5.jpg',
-  '/homepics/homepic6.jpg'
+  '/homepics/homepic1.webp',
+  '/homepics/homepic2.webp',
+  '/homepics/homepic3.webp',
+  '/homepics/homepic4.webp',
+  '/homepics/homepic5.webp',
+  '/homepics/homepic6.webp'
 ]
 
 let autoplayInterval: number | null = null
@@ -63,10 +68,12 @@ const stopAutoplay = () => {
 }
 
 onMounted(() => {
+  window.addEventListener('load', markLoaded, { once: true })
   startAutoplay()
 })
 
 onUnmounted(() => {
+  window.removeEventListener('load', markLoaded)
   stopAutoplay()
 })
 </script>
@@ -103,7 +110,7 @@ onUnmounted(() => {
                 class="carousel-slide"
                 :class="{ active: index === currentIndex }"
               >
-                <img :src="image" :alt="`Cerámica ${index + 1}`" />
+                <img v-if="index === 0 || pageLoaded" :src="image" :alt="`Cerámica ${index + 1}`" />
               </div>
             </div>
 

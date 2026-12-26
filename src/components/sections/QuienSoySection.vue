@@ -93,7 +93,7 @@ onUnmounted(() => {
                 class="carousel-slide"
                 :class="{ active: index === currentIndex }"
               >
-                <img :src="image" :alt="`Catherine Huber ${index + 1}`" />
+                <img :src="image" loading="lazy" :alt="`Catherine Huber ${index + 1}`" />
               </div>
             </div>
 

@@ -25,7 +25,7 @@
               class="carousel-slide"
               :class="{ active: index === currentIndex }"
             >
-              <img :src="image" :alt="`Cerámica ${index + 1}`" />
+              <img :src="image" loading="lazy" :alt="`Cerámica ${index + 1}`" />
             </div>
           </div>
 

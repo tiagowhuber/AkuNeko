@@ -24,7 +24,7 @@
           @click="openModal(item)"
         >
           <div class="item-image-brutal">
-            <img :src="item.image" :alt="item.title" class="brutal-img" />
+            <img :src="item.image" :alt="item.title" loading="lazy" class="brutal-img" />
             <div class="item-overlay-tight">
               <span class="item-title-overlay">{{ item.title }}</span>
               <span class="item-number-overlay">{{ String(index + 1).padStart(2, '0') }}</span>
@@ -76,9 +76,9 @@
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import tienda1 from '/tienda/tienda1.jpg';
-import tienda2 from '/tienda/tienda2.jpg';
-import tienda3 from '/tienda/tienda3.jpg';
+import tienda1 from '/tienda/tienda1.webp';
+import tienda2 from '/tienda/tienda2.webp';
+import tienda3 from '/tienda/tienda3.webp';
 import tienda4 from '/tienda/tienda4.jpg';
 import tienda5 from '/tienda/tienda9.jpg';
 import tienda6 from '/tienda/tienda6.jpeg';

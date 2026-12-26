@@ -2,7 +2,7 @@
   <nav class="brutal-nav">
     <div class="nav-container">
       <a href="#home" class="logo-brutal">
-        <img src="@/assets/navbarlogo.png" alt="AkuNeko Logo" class="logo-img">
+        <img src="@/assets/navbarlogo.webp" alt="AkuNeko Logo" class="logo-img">
         <span class="logo-text">AKU NEKO</span>
       </a>
       
