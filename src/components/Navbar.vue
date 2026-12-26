@@ -141,12 +141,16 @@ onUnmounted(() => {
   font-size: 1.5rem;
   color: var(--cream);
   letter-spacing: 0.1em;
-  display: none;
 }
 
-@media (min-width: 768px) {
+@media (max-width: 640px) {
+  .logo-brutal {
+    gap: 0.75rem;
+  }
+
   .logo-text {
-    display: block;
+    font-size: 1.25rem;
+    white-space: nowrap;
   }
 }
 
