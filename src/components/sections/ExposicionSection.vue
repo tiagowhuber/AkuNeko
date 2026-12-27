@@ -5,8 +5,7 @@
         <h2 class="brutal-title-expo">EXPOSICIONES</h2>
         <div class="accent-line"></div>
         <p class="intro-text">
-          Mis trabajos han sido expuestos en diversas galerías y eventos. 
-          Aquí puedes ver algunos momentos destacados de mi trayectoria artística.
+          El Taller Aku Neko ha expuesto sus trabajos en varias exposiciones.
         </p>
       </div>
 
@@ -46,7 +45,7 @@
           <div
             v-for="press in pressItems"
             :key="press.id"
-            :class="['press-item', { 'press-item-reader': press.embed }]"
+            :class="['press-item', { 'press-item-reader': press.embed, 'press-item-page': press.image }]"
           >
             <div v-if="press.embed" class="press-reader">
               <iframe
@@ -64,6 +63,15 @@
                 :aria-label="`Abrir ${press.publication}`"
               ></a>
             </div>
+            <a
+              v-else-if="press.image"
+              :href="press.image"
+              target="_blank"
+              rel="noopener"
+              class="press-page"
+            >
+              <img :src="press.image" :alt="`${press.publication}: ${press.title}`" loading="lazy" />
+            </a>
             <div v-else class="press-icon-wrapper">
               <span class="press-icon">{{ press.icon }}</span>
             </div>
@@ -78,7 +86,7 @@
                 rel="noopener"
                 class="press-link"
               >
-                LEER LA ENTREVISTA
+                {{ press.linkText }}
               </a>
             </div>
           </div>
@@ -110,8 +118,10 @@ interface PressItem {
   title: string
   date: string
   icon?: string
+  image?: string
   embed?: string
   link?: string
+  linkText?: string
 }
 
 const photos: Photo[] = [
@@ -135,17 +145,36 @@ const photos: Photo[] = [
   },
   {
     image: '/Exposiciones/de-cabeza-al-barro/cabeza-flor-azul.jpg',
-    alt: 'Escultura de una cabeza oscura con una flor azul y aros de metal'
+    alt: 'Escultura de una cabeza oscura con una flor azul y aros de metal',
+    caption: 'Cabeza',
+    artist: 'Sole Simeone'
   },
   {
-    image: '/Exposiciones/de-cabeza-al-barro/cabeza-ojos-cerrados.jpg',
-    alt: 'Escultura de una cabeza clara con los ojos cerrados'
+    image: '/Exposiciones/de-cabeza-al-barro/dama-con-velo.jpg',
+    alt: 'Escultura de una cabeza oscura cubierta con un velo de malla de alambre oxidado',
+    layout: 'tile-portrait tile-portrait-left',
+    caption: 'Dama con Velo',
+    artist: 'Loreto Duhalde'
+  },
+  {
+    image: '/Exposiciones/de-cabeza-al-barro/cabeza-catalina-mac-clure.jpg',
+    alt: 'Escultura de un busto claro con gorro y cuello alto',
+    layout: 'tile-portrait tile-portrait-right',
+    caption: 'Cabeza',
+    artist: 'Catalina Mac Clure'
   },
   {
     image: '/Exposiciones/de-cabeza-al-barro/el-senor-de-los-tornillos.jpg',
     alt: 'Escultura de una cabeza oscura con una cresta de tornillos oxidados',
     caption: 'El señor de los tornillos',
     artist: 'Catherine Huber'
+  },
+  {
+    image: '/Exposiciones/de-cabeza-al-barro/la-lectora.jpg',
+    alt: 'Escultura de una mujer de pelo crespo leyendo un libro, con la cara apoyada en la mano',
+    layout: 'tile-lectora',
+    caption: 'La lectora',
+    artist: 'Loreto Devia'
   },
   {
     image: '/Exposiciones/de-cabeza-al-barro/texto-de-sala.jpg',
@@ -190,6 +219,15 @@ const exhibitions: Exhibition[] = [
 
 const pressItems: PressItem[] = [
   {
+    id: 3,
+    publication: 'Diario El Centro',
+    title: 'Nuevas exposiciones renuevan la oferta cultural en Talca',
+    date: '24 de Agosto 2016',
+    image: '/prensa/el-centro-2016.jpg',
+    link: '/prensa/el-centro-2016.jpg',
+    linkText: 'VER LA PÁGINA'
+  },
+  {
     id: 1,
     publication: 'Diario El Centro',
     title: 'Exposición de cerámica gres se presenta en Galería Gabriel Pando',
@@ -202,7 +240,8 @@ const pressItems: PressItem[] = [
     title: 'Gracias a Luis Campos de la Revista Gentes por visitarnos y escribir un tan lindo recuento. Siempre feliz en compartir el arte de la cerámica gres',
     date: '2024',
     embed: 'https://publuu.com/flip-book/279873/1514935/page/32?embed=1',
-    link: 'https://publuu.com/flip-book/279873/1514935/page/32'
+    link: 'https://publuu.com/flip-book/279873/1514935/page/32',
+    linkText: 'LEER LA ENTREVISTA'
   }
 ]
 </script>
@@ -324,6 +363,18 @@ const pressItems: PressItem[] = [
   grid-row: 2;
 }
 
+.tile-portrait {
+  grid-row: 3 / span 2;
+}
+
+.tile-portrait-left {
+  grid-column: 1;
+}
+
+.tile-portrait-right {
+  grid-column: 4;
+}
+
 .photo-img {
   position: absolute;
   inset: 0;
@@ -331,6 +382,10 @@ const pressItems: PressItem[] = [
   height: 100%;
   object-fit: cover;
   object-position: 35% 50%;
+}
+
+.tile-lectora .photo-img {
+  object-position: 50% 38%;
 }
 
 .photo-tile:hover .photo-img {
@@ -379,7 +434,8 @@ const pressItems: PressItem[] = [
   .featured-info,
   .tile-large,
   .tile-tall,
-  .tile-text {
+  .tile-text,
+  .tile-portrait {
     grid-column: auto;
     grid-row: auto;
   }
@@ -401,6 +457,10 @@ const pressItems: PressItem[] = [
   .tile-tall {
     grid-row: span 2;
     aspect-ratio: auto;
+  }
+
+  .tile-portrait {
+    aspect-ratio: 1 / 2;
   }
 
   .photo-caption {
@@ -470,6 +530,7 @@ const pressItems: PressItem[] = [
 .press-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  align-items: start;
   gap: 3rem;
 }
 
@@ -545,6 +606,24 @@ const pressItems: PressItem[] = [
 
 .press-item-reader {
   grid-column: 1 / -1;
+}
+
+.press-page {
+  display: block;
+  background: var(--cream);
+  border-bottom: 4px solid var(--brutal-black);
+}
+
+.press-page img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (min-width: 769px) {
+  .press-item-page {
+    grid-column: span 2;
+  }
 }
 
 .press-item-reader:hover {
